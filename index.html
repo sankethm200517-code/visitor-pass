@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Gate Pass</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="desk-header no-print">
+      <div class="gate-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Visitor gate pass</h1>
+        <p>Fill in the visitor's details. The pass prints as soon as it is issued.</p>
+      </div>
+    </header>
+
+    <main class="desk" id="desk">
+      <form id="passForm" novalidate>
+
+        <fieldset>
+          <legend>Who is visiting</legend>
+          <div class="row">
+            <div class="field">
+              <label for="fullName">Full name *</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="off">
+              <small class="error" id="fullNameError"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number *</label>
+              <input type="tel" id="phone" name="phone" maxlength="10" inputmode="numeric" placeholder="10 digits">
+              <small class="error" id="phoneError"></small>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="idType">ID shown at the gate *</label>
+              <select id="idType" name="idType">
+                <option value="">Select</option>
+                <option>Aadhaar</option>
+                <option>Driving licence</option>
+                <option>Passport</option>
+                <option>Voter ID</option>
+                <option>College / company ID</option>
+                <option>PAN</option>
+              </select>
+              <small class="error" id="idTypeError"></small>
+            </div>
+            <div class="field">
+              <label for="idLast4">Last 4 characters of the ID *</label>
+              <input type="text" id="idLast4" name="idLast4" maxlength="4" autocomplete="off" placeholder="e.g. 4821">
+              <small class="hint">Only these 4 characters go on the pass.</small>
+              <small class="error" id="idLast4Error"></small>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="organisation">Organisation <span class="optional">(optional)</span></label>
+              <input type="text" id="organisation" name="organisation" maxlength="60" autocomplete="off">
+              <small class="error" id="organisationError"></small>
+            </div>
+            <div class="field">
+              <label for="visitors">Number of visitors *</label>
+              <input type="number" id="visitors" name="visitors" min="1" max="10" value="1">
+              <small class="error" id="visitorsError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Who they are meeting</legend>
+          <div class="row">
+            <div class="field">
+              <label for="hostName">Person to meet *</label>
+              <input type="text" id="hostName" name="hostName" autocomplete="off">
+              <small class="error" id="hostNameError"></small>
+            </div>
+            <div class="field">
+              <label for="hostDept">Department *</label>
+              <select id="hostDept" name="hostDept">
+                <option value="">Select</option>
+                <option>Administration</option>
+                <option>Admissions</option>
+                <option>Accounts</option>
+                <option>Placement cell</option>
+                <option>Library</option>
+                <option>Hostel office</option>
+                <option>Computer Science</option>
+                <option>Mechanical</option>
+                <option>Electronics</option>
+                <option>Other</option>
+              </select>
+              <small class="error" id="hostDeptError"></small>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="purpose">Purpose of visit *</label>
+              <select id="purpose" name="purpose">
+                <option value="">Select</option>
+                <option>Meeting</option>
+                <option>Interview</option>
+                <option>Delivery</option>
+                <option>Maintenance or service</option>
+                <option>Campus tour</option>
+                <option>Event or seminar</option>
+                <option>Other</option>
+              </select>
+              <small class="error" id="purposeError"></small>
+            </div>
+            <div class="field">
+              <label for="duration">Expected stay *</label>
+              <select id="duration" name="duration">
+                <option value="">Select</option>
+                <option>1 hour</option>
+                <option>2 hours</option>
+                <option>4 hours</option>
+                <option>Full day</option>
+              </select>
+              <small class="error" id="durationError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vehicle and belongings</legend>
+          <div class="row">
+            <div class="field">
+              <label for="vehicle">Vehicle number <span class="optional">(if parking)</span></label>
+              <input type="text" id="vehicle" name="vehicle" maxlength="13" autocomplete="off" placeholder="KA01AB1234">
+              <small class="error" id="vehicleError"></small>
+            </div>
+            <div class="field check-field">
+              <label class="check">
+                <input type="checkbox" id="equipment" name="equipment" value="Yes">
+                <span>Carrying a laptop or equipment</span>
+              </label>
+              <small class="hint">Security will check these at the gate.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="declaration">
+          <label class="check">
+            <input type="checkbox" id="declaration" name="declaration" value="Yes">
+            <span>I will carry this pass at all times, follow campus rules, and return it at the gate when I leave. *</span>
+          </label>
+          <small class="error" id="declarationError"></small>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-clear" type="reset">Clear</button>
+          <button class="btn btn-issue" type="submit">Issue pass and print</button>
+        </div>
+        <p class="fine">Nothing is saved. The details appear only on the printed pass.</p>
+      </form>
+    </main>
+
+    <section id="passView" style="display:none"></section>
+  </div>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

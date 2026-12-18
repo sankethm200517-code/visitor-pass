@@ -1,0 +1,259 @@
+:root {
+  --ink: #10282e;
+  --teal: #0b4f5c;
+  --teal-deep: #083a44;
+  --signal: #f2b705;
+  --paper: #eef2f2;
+  --line: #cbd6d8;
+  --muted: #5b6f74;
+  --danger: #c0392b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 32px 16px 48px;
+}
+
+.shell { max-width: 720px; margin: 0 auto; }
+
+/* Header */
+.desk-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.gate-mark {
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(-45deg, var(--signal) 0 9px, var(--ink) 9px 18px);
+}
+
+.desk-header h1 { font-size: 26px; line-height: 1.15; letter-spacing: -0.2px; }
+.desk-header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* Form */
+.desk {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 32px 28px;
+}
+
+fieldset { border: none; padding: 22px 0 6px; border-bottom: 1px solid var(--line); }
+fieldset:last-of-type { border-bottom: none; }
+
+legend {
+  float: left;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 700;
+  padding-left: 12px;
+  border-left: 4px solid var(--signal);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+legend + * { clear: both; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; }
+
+label { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+.optional { font-weight: 400; color: var(--muted); }
+
+input[type="text"], input[type="tel"], input[type="number"], select {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #b7c5c8;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%235b6f74' stroke-width='1.6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+
+input:focus-visible, select:focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(11, 79, 92, .18);
+}
+
+input.invalid, select.invalid { border-color: var(--danger); }
+
+input::placeholder { color: #93a4a8; }
+
+.hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.error { display: block; min-height: 16px; margin-top: 3px; color: var(--danger); font-size: 12px; }
+
+/* Checkboxes */
+.check { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; cursor: pointer; margin: 0; }
+.check input { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: var(--teal); }
+.check span { font-size: 14px; line-height: 1.5; }
+.check-field { justify-content: flex-end; padding-bottom: 4px; }
+.declaration { margin-top: 20px; padding: 14px 16px; background: #f6f9f9; border: 1px solid var(--line); border-radius: 8px; }
+.declaration .error { margin-top: 6px; min-height: 0; }
+
+/* Actions */
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 12px 22px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn:focus-visible, .btn-link:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn-clear { background: #e4eaeb; color: var(--ink); }
+.btn-clear:hover { background: #d6dfe1; }
+.btn-issue { background: var(--teal); color: #fff; }
+.btn-issue:hover { background: var(--teal-deep); }
+.btn[disabled] { opacity: .65; cursor: progress; }
+
+.submit-error { display: none; margin-top: 14px; color: var(--danger); font-size: 13.5px; font-weight: 600; }
+.fine { text-align: right; color: var(--muted); font-size: 12px; margin-top: 14px; }
+
+/* ---------- The pass ---------- */
+.pass-wrap { display: flex; flex-direction: column; align-items: center; }
+
+.pass {
+  width: 100%;
+  max-width: 540px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pass-stripe {
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, var(--signal) 0 10px, var(--ink) 10px 20px);
+}
+
+.pass-head {
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.pass-head .kind { font-size: 13px; opacity: .85; }
+.pass-head .title { font-size: 22px; font-weight: 800; letter-spacing: .2px; }
+.pass-no { text-align: right; }
+.pass-no span { display: block; font-size: 11.5px; opacity: .8; }
+.pass-no strong { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 19px; letter-spacing: 1px; }
+
+.pass-body { padding: 20px 20px 8px; }
+
+.visitor-name { font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -.4px; }
+.visitor-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+.meet {
+  margin: 16px 0;
+  padding: 12px 14px;
+  background: #fff8dc;
+  border-left: 5px solid var(--signal);
+  border-radius: 0 6px 6px 0;
+}
+.meet .lbl { font-size: 12px; color: var(--muted); }
+.meet .val { font-size: 18px; font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding-bottom: 14px; }
+.item .lbl { font-size: 11.5px; color: var(--muted); }
+.item .val { font-size: 14px; font-weight: 600; word-break: break-word; }
+.item.wide { grid-column: 1 / -1; }
+
+.valid-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 20px;
+}
+.valid-box .lbl { font-size: 11.5px; opacity: .75; }
+.valid-box .val { font-size: 15px; font-weight: 700; }
+
+.flag {
+  display: inline-block;
+  margin: 0 20px 14px;
+  padding: 5px 10px;
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sign-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 26px 20px 12px; }
+.sign { border-top: 1px solid var(--ink); padding-top: 4px; font-size: 11.5px; color: var(--muted); }
+
+.pass-foot { padding: 0 20px 16px; font-size: 11.5px; color: var(--muted); }
+
+.pass-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.btn-print { background: var(--teal); color: #fff; }
+.btn-print:hover { background: var(--teal-deep); }
+.btn-next { background: #e4eaeb; color: var(--ink); }
+.btn-next:hover { background: #d6dfe1; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 580px) {
+  body { padding: 18px 10px 32px; }
+  .desk { padding: 4px 18px 22px; }
+  .row, .grid, .sign-row { grid-template-columns: 1fr; }
+  .actions { flex-direction: column-reverse; }
+  .btn { width: 100%; }
+  .fine { text-align: center; }
+  .pass-head { flex-direction: column; align-items: flex-start; }
+  .pass-no { text-align: left; }
+  .visitor-name { font-size: 25px; }
+}
+
+/* ---------- Printing: one A6 pass, nothing else ---------- */
+@page { size: A6 landscape; margin: 5mm; }
+
+@media print {
+  body { background: #fff; padding: 0; min-height: 0; }
+  .no-print, .desk { display: none !important; }
+  .shell { max-width: none; }
+  .pass { max-width: none; border-radius: 0; }
+  .pass, .pass * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pass-head { padding: 8px 12px; }
+  .pass-head .title { font-size: 16px; }
+  .pass-no strong { font-size: 15px; }
+  .pass-body { padding: 8px 12px 2px; }
+  .visitor-name { font-size: 22px; }
+  .visitor-sub { font-size: 11px; }
+  .meet { margin: 8px 0; padding: 6px 10px; }
+  .meet .val { font-size: 14px; }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: 6px 10px; padding-bottom: 8px; }
+  .item .lbl { font-size: 9px; }
+  .item .val { font-size: 11px; }
+  .valid-box { padding: 6px 12px; }
+  .valid-box .val { font-size: 12px; }
+  .flag { margin: 6px 12px 0; padding: 2px 8px; font-size: 11px; }
+  .sign-row { padding: 14px 12px 4px; gap: 20px; }
+  .sign { font-size: 9px; }
+  .pass-foot { padding: 0 12px 6px; font-size: 9px; }
+  .pass-stripe { height: 8px; }
+}
