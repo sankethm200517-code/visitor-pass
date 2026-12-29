@@ -2,7 +2,7 @@
 const AUTO_PRINT = true;
 
 // ←←← PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxI7sljnM5RyPEsbnEP-DhmCy7aUtshWs14sBBqzTL4lr4c8fY2wdEgNLyNG1AeL3lu/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh423e4YDT9Hy1TjEDuNy5rf7LPw9gyqmYpcmVM3JJ_a9Ob-V3GcGYoarHaU0ba4ao/exec";
 
 $(document).ready(function () {
   const fields = ["fullName", "phone", "idType", "idLast4", "hostName", "hostDept",
