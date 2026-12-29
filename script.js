@@ -2,7 +2,7 @@
 const AUTO_PRINT = true;
 
 // ←←← PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh423e4YDT9Hy1TjEDuNy5rf7LPw9gyqmYpcmVM3JJ_a9Ob-V3GcGYoarHaU0ba4ao/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKiMAhBapRUbs57cYkArJhOSMAk2JZH9qz5Wuwok9-ZimEJDrtcJ_WPjPK_u5MUqE8/exec";
 
 $(document).ready(function () {
   const fields = ["fullName", "phone", "idType", "idLast4", "hostName", "hostDept",
@@ -96,7 +96,7 @@ $(document).ready(function () {
 
   // ---------- Build the pass ----------
   function item(label, value) {
-    return `<div class="item"><div class="lbl">${esc(label)}</div><div class="val">${esc(value)}</div></div>`;
+    return <div class="item"><div class="lbl">${esc(label)}</div><div class="val">${esc(value)}</div></div>;
   }
 
   function buildPass(d) {
