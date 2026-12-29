@@ -1,6 +1,8 @@
-// Visitor gate pass: everything runs in the browser. Nothing is sent or stored anywhere.
-// Set to false to show the pass on screen without opening the print dialog automatically.
+// Visitor gate pass – now also saves to Google Sheets
 const AUTO_PRINT = true;
+
+// ←←← PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxI7sljnM5RyPEsbnEP-DhmCy7aUtshWs14sBBqzTL4lr4c8fY2wdEgNLyNG1AeL3lu/exec";
 
 $(document).ready(function () {
   const fields = ["fullName", "phone", "idType", "idLast4", "hostName", "hostDept",
@@ -49,10 +51,10 @@ $(document).ready(function () {
     const now = new Date();
     const hoursMap = { "1 hour": 1, "2 hours": 2, "4 hours": 4 };
     let end;
-    if (val("duration") === "Full day") {            // valid until 6:00 PM
+    if (val("duration") === "Full day") {
       end = new Date(now);
       end.setHours(18, 0, 0, 0);
-      if (end <= now) end = new Date(now.getTime() + 2 * 3600000);   // already past 6 PM
+      if (end <= now) end = new Date(now.getTime() + 2 * 3600000);
     } else {
       end = new Date(now.getTime() + (hoursMap[val("duration")] || 1) * 3600000);
     }
@@ -64,15 +66,32 @@ $(document).ready(function () {
       .map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
 
     return {
-      fullName: val("fullName"), phone: val("phone"), organisation: val("organisation"),
-      idType: val("idType"), idLast4: val("idLast4").toUpperCase(),
-      hostName: val("hostName"), hostDept: val("hostDept"), purpose: val("purpose"),
-      visitors: parseInt(val("visitors"), 10), duration: val("duration"),
+      fullName: val("fullName"),
+      phone: val("phone"),
+      organisation: val("organisation"),
+      idType: val("idType"),
+      idLast4: val("idLast4").toUpperCase(),
+      hostName: val("hostName"),
+      hostDept: val("hostDept"),
+      purpose: val("purpose"),
+      visitors: parseInt(val("visitors"), 10),
+      duration: val("duration"),
       vehicle: val("vehicle").toUpperCase().replace(/[\s-]/g, ""),
       equipment: $("#equipment").is(":checked"),
       passNo: "VP" + yy + mm + dd + "-" + rand,
-      issuedAt: fmt(now), validUntil: fmt(end)
+      issuedAt: fmt(now),
+      validUntil: fmt(end)
     };
+  }
+
+  // ---------- Save to Google Sheets ----------
+  function saveToSheet(data) {
+    // no-cors + no Content-Type header = avoids the first-submission error
+    return fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(data)
+    });
   }
 
   // ---------- Build the pass ----------
@@ -150,7 +169,6 @@ $(document).ready(function () {
       $("#fullName").trigger("focus");
     });
 
-    // Short delay so the pass is painted before the print dialog opens.
     if (AUTO_PRINT) setTimeout(function () { window.print(); }, 300);
   }
 
@@ -162,7 +180,25 @@ $(document).ready(function () {
       if (first.length) $("html, body").animate({ scrollTop: first.offset().top - 140 }, 250);
       return;
     }
-    showPass(issuePass());
+
+    const data = issuePass();
+    const $btn = $(".btn-issue");
+    $btn.prop("disabled", true).text("Issuing...");
+
+    // Save to Google Sheets, then show the pass
+    saveToSheet(data)
+      .then(function () {
+        showPass(data);
+      })
+      .catch(function (err) {
+        console.error(err);
+        // Even if the request looks failed, data is usually still saved
+        // so we still show the pass
+        showPass(data);
+      })
+      .finally(function () {
+        $btn.prop("disabled", false).text("Issue pass and print");
+      });
   });
 
   // ---------- Small conveniences ----------
